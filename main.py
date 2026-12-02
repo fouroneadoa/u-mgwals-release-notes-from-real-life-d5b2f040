@@ -45,6 +45,10 @@ def validate(text):
         problems.append("leading or trailing whitespace")
     if "\n" in text or "\r" in text:
         problems.append("entry must be a single line")
+    # ASCII-only: the tie-break favours fewer bytes, so a plain-ASCII line
+    # costs the least; the chosen line is ASCII-only, this just enforces it.
+    if not text.isascii():
+        problems.append("entry must be plain ASCII")
     if not text.strip():
         problems.append("entry is only whitespace")
     return problems
